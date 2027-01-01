@@ -1,4 +1,4 @@
-const CACHE='central-piloto-shell-v05';
+const CACHE='central-piloto-shell-v051';
 const SHELL=['./','./index.html','./style.css','./config.js','./app.mjs','./core.mjs','./operacao.mjs','./importacao.mjs','./mapa.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('central-piloto-shell-')||k==='central-piloto-mapas-shell-v02')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
