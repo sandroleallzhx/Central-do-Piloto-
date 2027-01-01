@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {initial,draftActivity,routeOf,stats,swapStop,parseTextRows,parseDateFrom,parseTowerList,validateState,sameTask,summarize,csv,escapeHTML,validDay,fingerprint} from './publicacao/core.mjs';
+import {templateRows,parseNotes} from './publicacao/importacao.mjs';
+let n=0;const check=(label,fn)=>{fn();n++;console.log('OK',label)};
+const D='2027-01-01',s=initial();s.profile={name:'Piloto fictício',stretch:'Trecho fictício',simple:false,tutorial:false};
+const rows=parseTextRows('T101/1,T120/2 | Atividade fictícia | Encarregado fictício | A\nT101/1 | Outra atividade | | B\nlinha inválida',D);
+check('Texto estruturado e expansão de múltiplas torres',()=>{assert.equal(rows.rows.length,3);assert.equal(rows.unparsed.length,1)});
+for(const r of rows.rows)s.activities.push(draftActivity({...r,follow:true}));
+check('Agrupamento, ordem numérica, alerta de salto',()=>{const r=routeOf(s,D);assert.equal(r.length,2);assert.equal(r[0].items.length,2);assert.equal(r[1].jump,19)});
+check('Reordenação manual',()=>{assert(swapStop(s,D,'T101/1',1));assert.equal(routeOf(s,D)[0].tower,'T120/2')});
+check('Conclusão e contagens',()=>{s.activities[0].status='Concluída';assert.deepEqual(stats(s,D),{all:3,chosen:3,done:1,selectedDone:1,occ:0,stops:2})});
+check('Duplicidade e validação',()=>{assert(sameTask(s.activities[0],{...s.activities[0],id:'outro'}));assert.throws(()=>validateState({...s,activities:[s.activities[0],s.activities[0]]}));assert.throws(()=>draftActivity({date:'2027-02-30',title:'Teste',tower:'1'}))});
+check('Resumo e CSV',()=>{assert.match(summarize(s,D),/Concluídas: 1/);assert.match(csv(s,D),/Piloto fictício/);s.activities[0].notes='=1+1';assert.match(csv(s,D),/'=1\+1/)});
+check('Escape de HTML e data válida',()=>{assert.equal(escapeHTML('<script>'),'&lt;script&gt;');assert(!validDay('2027-02-29'));assert.equal(parseDateFrom('Executado 31/12/2026 Programado 01/01/2027'),D)});
+check('OCR: apenas coluna programada, linhas não selecionadas',()=>{const r=templateRows([{y:20,text:'101/1, 120/2'}],[{y:20,text:'Atividade fictícia'}],[{y:20,text:'Pessoa fictícia'}],[10,30],D);assert.equal(r.rows.length,2);assert(r.rows.every(x=>!x.checked));assert.equal(r.rows[0].leader,'Pessoa fictícia')});
+check('Pontos de atenção mantêm data própria',()=>{const r=parseNotes('Prog. 02/01 - Teste: 101/1 - Pessoa fictícia',D);assert.equal(r.length,1);assert.equal(r[0].date,'2027-01-02');assert.equal(r[0].checked,false)});
+check('Estado vazio sem dados inventados',()=>{assert.equal(initial().activities.length,0);assert.equal(initial().reports.length,0)});
+assert.equal(await fingerprint(new TextEncoder().encode('abc')),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');console.log('OK SHA-256');console.log(n+1,'grupos de testes passaram.');
