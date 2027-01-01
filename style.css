@@ -17,3 +17,36 @@ input,textarea,select{background:var(--input);color:var(--text);border-color:var
 @media(min-width:680px){.shell{padding:24px 28px 115px}.quick-grid{grid-template-columns:repeat(3,1fr)}.quick-tile{min-height:114px}.mission{padding:20px}.home-metrics article{padding:14px}.home-metrics small{font-size:12px}.home-metrics b{font-size:29px}.task-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){.shell{padding:11px 9px 100px}.home-intro h1{font-size:24px}.quick-tile{padding:10px;min-height:97px}.quick-tile b{font-size:13px}.brand b{font-size:14px}.brand small{font-size:8px}.net{font-size:9px}.icon-button{width:35px;min-height:35px}.home-metrics article{padding:8px 5px}.home-metrics b{font-size:20px}}
 @media print{body{background:white!important;color:#111!important}.panel{background:white!important;color:#111!important;border:none}header,nav,.timer-card,.timer-banner{display:none!important}}
+/* 0.5 — central de operações: tarefas primeiro, linguagem direta, temas preservados. */
+.brand-mark{position:relative;width:42px;height:42px;flex:none;box-shadow:inset 0 0 18px var(--glow)}
+.brand-mark::before{content:"";position:absolute;width:23px;height:23px;border:1.5px solid var(--cyan);border-radius:50%;inset:0;margin:auto}
+.brand-mark::after{content:"";position:absolute;width:22px;height:22px;inset:0;margin:auto;background:var(--cyan);clip-path:polygon(85% 15%,60% 60%,15% 85%,39% 39%)}
+.brand small{letter-spacing:.9px}.home-intro{margin:8px 0 12px}.home-intro h1{font-size:clamp(23px,6vw,32px)}
+.datebar{margin:0 0 8px}.datebar label{font-size:12px}.datebar input{max-width:155px;font-size:14px}
+#hoje>.section-heading:first-of-type{margin:8px 0 5px}
+#hoje .section-heading{margin:10px 0 7px}
+.home-metrics{gap:0;background:linear-gradient(130deg,var(--surface-top),var(--surface-bottom));border:1px solid var(--line);border-radius:14px;padding:9px 3px}
+.home-metrics article{background:transparent;border:0;border-radius:0;padding:3px 7px}
+.home-metrics article+article{border-left:1px solid var(--line)}
+.home-metrics small{font-size:10px;white-space:normal}.home-metrics b{font-size:24px;line-height:1.18}
+.summary-line{padding:6px 1px 11px;font-size:11px}
+.mission{padding:14px;margin:0 0 10px;isolation:isolate;overflow:hidden}
+.mission::after{opacity:.19;z-index:-1}
+.mission-head{margin-bottom:5px}.mission .chip{padding:4px 7px}
+.mission-status.is-ready{color:var(--green);font-weight:800}
+.waypoint{font-size:30px;line-height:1.13}.mission #nextDesc{font-size:13px;margin:6px 0}
+.mission-actions{margin-top:10px}.mission-actions button{min-height:45px}
+.progress{margin:10px 0 4px}
+.quick-grid{gap:7px}.quick-tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;min-height:66px;padding:9px 8px;border-radius:13px}
+.quick-tile .tile-icon{width:33px;min-height:33px;margin:0;flex:none;font-size:20px}
+.tile-copy{min-width:0;display:grid;gap:2px}.tile-copy b,.tile-copy small{display:block;overflow-wrap:anywhere}.quick-tile b{font-size:12.5px;line-height:1.17}.quick-tile small{font-size:10.5px;line-height:1.22}
+.quick-tile.prominent{box-shadow:inset 0 0 18px var(--glow)}
+#homeReleased button{display:flex;justify-content:space-between;width:100%;margin-top:6px}
+.map-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0 6px}.map-heading h1{font-size:21px;letter-spacing:-.4px}.map-heading span{font-size:11px;color:var(--muted)}
+.map-frame{height:calc(100dvh - 185px - env(safe-area-inset-bottom));min-height:360px;border-radius:12px}
+.map-task-choice{width:100%;text-align:left;display:grid;gap:3px;margin:6px 0}.map-task-choice small{color:var(--muted)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.simple .quick-tile{min-height:82px}.simple .quick-tile b{font-size:15px}.simple .quick-tile small{font-size:12px}
+@media(min-width:680px){.quick-tile{min-height:76px;padding:12px;gap:12px}.quick-tile b{font-size:15px}.quick-tile small{font-size:12px}.home-metrics small{font-size:12px}.home-metrics b{font-size:30px}.mission{padding:20px}}
+@media(max-width:350px){.quick-tile{gap:6px;padding:8px 6px}.quick-tile .tile-icon{width:28px;min-height:28px;font-size:17px}.quick-tile b{font-size:11.5px}.quick-tile small{font-size:10px}.home-metrics b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
