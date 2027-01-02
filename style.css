@@ -96,3 +96,34 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 @media(min-width:680px){.field-stop{padding:20px}.field-task-actions button{font-size:14px}.field-launch{min-height:75px}.field-task{padding:15px}}
 :root[data-theme="expedicao"]{--bg:#0b1916;--panel:#142822;--panel2:#1b372b;--line:#426455;--text:#edf9f2;--muted:#a8cab6;--cyan:#91e8b1;--green:#8be5a6;--amber:#ffd18a;--red:#ffa8aa;--surface-top:#1b3128;--surface-bottom:#12251e;--mission-top:#244d37;--mission-bottom:#162b23;--input:#0d2018;--nav:#10271ef5;--accent-bg:#88e5ad;--accent-ink:#10271c;--accent-soft:#264c38;--glow:#326b4e55;--notice-bg:#1d3e2d;--notice-ink:#e0f4e7;--toast-bg:#25583b;--backdrop:#05140de4;--warning-bg:#3e3421;--warning-ink:#ffe0ac;--warning-line:#b58d52}
 :root[data-theme="violeta"]{--bg:#130f21;--panel:#211935;--panel2:#2a2140;--line:#514366;--text:#f8f3ff;--muted:#c8bddb;--cyan:#c3a8ff;--green:#81e5b2;--amber:#ffce84;--red:#ff9eb2;--surface-top:#2c2343;--surface-bottom:#1e1731;--mission-top:#3c2b60;--mission-bottom:#241a3b;--input:#181229;--nav:#1d162ff5;--accent-bg:#c3a8ff;--accent-ink:#211333;--accent-soft:#433366;--glow:#7252ac55;--notice-bg:#352952;--notice-ink:#f2eaff;--toast-bg:#49316c;--backdrop:#0b0717e4;--warning-bg:#423126;--warning-ink:#ffe2ae;--warning-line:#a67d49}
+/* 0.9 · layouts dedicados sem alterar a navegação móvel */
+.desktop-nav,.desktop-nav-title{display:none}
+.data-center h3{margin-top:18px}.data-center p{margin:8px 0}
+.home-primary,.home-secondary{min-width:0}
+@media(min-width:1000px) and (min-height:540px){
+ .shell{max-width:1660px;padding:24px 32px 30px 260px;min-height:100dvh}
+ .shell:has(#workspace[hidden]){padding:32px;max-width:880px}
+ .shell>header{position:sticky;top:0;background:var(--bg);z-index:25;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+ #workspace>nav{position:fixed;top:0;left:0;bottom:0;width:228px;max-width:none;height:auto;transform:none;display:flex;flex-direction:column;gap:4px;padding:28px 14px;background:var(--nav);border:0;border-right:1px solid var(--line);border-radius:0;overflow:auto;justify-content:flex-start;align-items:stretch}
+ #workspace>nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:0 0 auto;min-height:46px;font-size:14px;padding:10px 12px;border-radius:10px;text-align:left}
+ #workspace>nav button span{font-size:22px;width:28px;text-align:center;line-height:1}
+ #workspace>nav button[aria-current=page]{background:var(--accent-soft);color:var(--cyan);box-shadow:inset 3px 0 var(--cyan)}
+ #workspace>nav .desktop-nav-title{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);padding:10px 12px 5px;font-weight:750}
+ #workspace>nav .desktop-nav{display:flex}
+ .home-desktop-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:22px}
+ .home-secondary .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-secondary .section-heading:first-child{margin-top:0}
+ .home-primary .mission{min-height:220px}
+ .home-primary .home-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-primary .home-metrics article{min-height:100px;padding:16px}
+ #activityList,#flightList,#equipmentList,#tripList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ #mapFrame{height:calc(100dvh - 210px);min-height:480px}
+ #mapFrameWrap{min-height:0}
+ #mais:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ #mais>.pagehead{grid-column:1/-1;margin:0}
+ #mais>.panel,#mais>form{margin:0}
+ .map-expanded #mapa #mapFrame{height:100%;min-height:0}
+ .map-expanded #workspace>nav{visibility:hidden}
+}
+@media(min-width:1400px){.home-primary .home-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.home-primary .home-metrics article{min-height:90px}}
+@media print{#workspace>nav,.desktop-nav,.desktop-nav-title{display:none!important}.shell{padding:0;max-width:none}}

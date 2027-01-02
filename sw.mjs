@@ -1,0 +1,13 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const base='https://example.invalid/alfa/',events={},cache=new Map();
+const canonical=x=>typeof x==='string'?x:x.url;
+const store={async addAll(items){for(const r of items)cache.set(canonical(r),new Response('cached:'+canonical(r)));},async add(r){cache.set(canonical(r),new Response('cached:'+canonical(r)));},async match(k){return cache.get(canonical(k))?.clone()},async put(k,v){cache.set(canonical(k),v)}};
+let net=false;const ctx={URL,Request,Response,Promise,self:{registration:{scope:base},location:new URL(base),clients:{claim:async()=>{}},addEventListener(n,f){events[n]=f}},caches:{open:async()=>store,keys:async()=>['unrelated','central-piloto-shell-v08'],delete:async k=>{assert.notEqual(k,'unrelated');return true}},fetch:async()=>{if(!net)throw Error('offline');return new Response('online') }};
+vm.runInNewContext(fs.readFileSync(new URL('../publicacao/sw.js',import.meta.url),'utf8'),ctx);
+let task;events.install({waitUntil:p=>task=p});await task;
+assert.ok(cache.has(base+'backup.mjs'));assert.ok(cache.has(base+'sample.mjs'));assert.ok(cache.has(base+'mapa.html'));
+let response;events.fetch({request:new Request(base+'app.mjs?v=100rc1'),respondWith:p=>response=p});assert.match(await (await response).text(),/cached:.*app\.mjs/);
+events.fetch({request:new Request(base+'config.js'),respondWith:p=>response=p});assert.match(await (await response).text(),/cached:.*config\.js/);
+net=true;events.fetch({request:new Request(base+'config.js'),respondWith:p=>response=p});assert.equal(await (await response).text(),'online');
+events.activate({waitUntil:p=>task=p});await task;
+console.log('PASS installation cache, versioned asset offline, cached config offline, online config refresh and selective cleanup (service-worker mock)');
