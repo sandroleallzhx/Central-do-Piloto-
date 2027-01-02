@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Central do Piloto Alfa · 1.0 RC1</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css?v=100rc1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Central do Piloto Alfa · 1.0 RC2</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css?v=100rc2"></head>
 <body><div class="shell">
-<header><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><b>Central do Piloto Alfa</b><small>OPERAÇÕES DE CAMPO · 1.0 RC1</small></div></div><div class="header-actions"><span id="netStatus" class="net">● Conectando</span><button id="themeQuick" class="icon-button" aria-label="Escolher tema" title="Escolher tema">◐</button></div></header>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><b>Central do Piloto Alfa</b><small>OPERAÇÕES DE CAMPO · 1.0 RC2</small></div></div><div class="header-actions"><span id="netStatus" class="net">● Conectando</span><button id="themeQuick" class="icon-button" aria-label="Escolher tema" title="Escolher tema">◐</button></div></header>
 <div id="alert" role="alert" class="alert" hidden></div>
 <section id="access" class="access"><div class="access-hero"><div class="radar" aria-hidden="true"><span></span><i></i></div><h1>Central do Piloto Alfa</h1><p id="accessHint">Acesse seu espaço individual.</p></div><form id="loginForm" hidden><label>E-mail<input id="email" type="email" required autocomplete="email"></label><label>Senha<input id="password" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Entrar</button><button type="button" id="recover" class="secondary">Recuperar senha</button></form><div id="demoIntro" hidden><div class="notice">Versão de demonstração neste aparelho. Use apenas informações e imagens fictícias. A separação real de pilotos exige configurar o servidor.</div><button id="demoOpen" class="primary wide">Entrar na demonstração</button><label class="check"><input id="rememberDemo" type="checkbox"> Lembrar acesso neste aparelho</label><p class="muted">Não marque em aparelho compartilhado.</p></div><p id="accessStatus" class="muted" role="status"></p></section>
 <div id="workspace" hidden>
@@ -82,5 +82,23 @@
 </div></dialog>
 <dialog id="helpDialog"><div class="dialoghead"><h2 id="helpTitle">Guia rápido</h2><button class="close" data-close="helpDialog" aria-label="Fechar">×</button></div><div id="helpBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<script src="./config.js"></script><script type="module" src="./app.mjs?v=100rc1"></script>
+<script src="./config.js"></script>
+<script type="module">
+const status=document.getElementById('accessStatus');
+const retry=document.createElement('button');
+retry.type='button';retry.className='secondary wide';retry.textContent='Recarregar a Central';retry.hidden=true;
+status.insertAdjacentElement('afterend',retry);
+retry.addEventListener('click',()=>location.reload());
+const timer=setTimeout(()=>{if(document.getElementById('netStatus').textContent.includes('Conectando')){status.textContent='A Central está demorando para carregar. Verifique a conexão e tente novamente. Seus dados não foram apagados.';retry.hidden=false;}},12000);
+try{
+ await import('./app.mjs?v=100rc2');
+ clearTimeout(timer);
+}catch(error){
+ clearTimeout(timer);console.error('Inicialização da Central:',error);
+ document.getElementById('netStatus').textContent='● Falha ao carregar';
+ status.textContent='Não foi possível iniciar. Confira se todos os arquivos da atualização foram enviados à raiz do GitHub, incluindo sample.mjs e backup.mjs. Aguarde a publicação e recarregue. Seus dados não foram apagados.';
+ retry.hidden=false;
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=100rc2').catch(()=>{});}
+}
+</script>
 </body></html>
